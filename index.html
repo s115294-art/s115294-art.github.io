@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 
@@ -16,8 +17,8 @@
 
         body {
             font-family: "Noto Sans TC", sans-serif;
-            background-color: #DCEEFF;
-            color: #684B55;
+            background-color: #E3F2FD;
+            color: #425B70;
         }
 
         .container {
@@ -34,27 +35,27 @@
         }
 
         header h1 {
-            color: #D97896;
+            color: #4A90C2;
             font-size: 32px;
             margin-bottom: 8px;
         }
 
         header p {
-            color: #A77A89;
+            color: #779DBA;
             font-size: 14px;
         }
 
         /* 月曆卡片 */
         .calendar-card {
-            background-color: white;
+            background-color: #FFFFFF;
             padding: 25px;
             border-radius: 20px;
-            box-shadow: 0 5px 20px rgba(180, 110, 130, 0.1);
+            box-shadow: 0 5px 20px rgba(80, 140, 190, 0.12);
         }
 
         .calendar-card h2 {
             text-align: center;
-            color: #A94F6B;
+            color: #477FA8;
             margin-bottom: 25px;
         }
 
@@ -68,13 +69,13 @@
 
         .month h3 {
             font-size: 18px;
-            color: #805363;
+            color: #527D9C;
         }
 
         .arrow {
             border: none;
-            background-color: #FFF0F3;
-            color: #D97896;
+            background-color: #E8F4FC;
+            color: #4A90C2;
             padding: 8px 12px;
             border-radius: 10px;
             cursor: pointer;
@@ -82,7 +83,7 @@
         }
 
         .arrow:hover {
-            background-color: #F6C5D2;
+            background-color: #CDE6F8;
         }
 
         /* 月曆格線 */
@@ -94,7 +95,7 @@
         }
 
         .weekday {
-            color: #D97896;
+            color: #5B9BC5;
             font-weight: bold;
             padding: 10px 0;
         }
@@ -107,30 +108,30 @@
             transition: 0.2s;
             border: none;
             background: transparent;
-            color: #684B55;
+            color: #526B7E;
         }
 
         .day:hover {
-            background-color: #FFE1E8;
+            background-color: #E3F2FD;
         }
 
         /* 選擇的日期 */
         .day.selected {
-            outline: 2px solid #D97896;
+            outline: 2px solid #4A90C2;
             outline-offset: -2px;
         }
 
         /* 月經紀錄日期 */
         .day.period {
-            background-color: #F6C5D2;
-            color: #87465B;
+            background-color: #B8DCF5;
+            color: #315E80;
             font-weight: bold;
         }
 
         /* 今天 */
         .day.today {
             text-decoration: underline;
-            text-decoration-color: #D97896;
+            text-decoration-color: #4A90C2;
             text-decoration-thickness: 2px;
         }
 
@@ -141,7 +142,7 @@
             justify-content: center;
             gap: 8px;
             margin-top: 25px;
-            color: #A77A89;
+            color: #779DBA;
             font-size: 13px;
         }
 
@@ -149,14 +150,14 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: #F6C5D2;
+            background-color: #B8DCF5;
         }
 
         /* 選擇日期文字 */
         .selected-info {
             text-align: center;
             margin-top: 20px;
-            color: #A77A89;
+            color: #779DBA;
             font-size: 14px;
         }
 
@@ -167,7 +168,7 @@
             margin-top: 25px;
             border: none;
             border-radius: 15px;
-            background-color: #D97896;
+            background-color: #6BA6D9;
             color: white;
             font-size: 16px;
             font-weight: bold;
@@ -176,14 +177,14 @@
         }
 
         .record-btn:hover {
-            background-color: #C46180;
+            background-color: #4C8FC5;
         }
 
         /* 狀態訊息 */
         .message {
             text-align: center;
             margin-top: 15px;
-            color: #A94F6B;
+            color: #477FA8;
             font-size: 14px;
             min-height: 20px;
         }
@@ -192,7 +193,7 @@
         footer {
             text-align: center;
             margin-top: 30px;
-            color: #C18A9C;
+            color: #779DBA;
             font-size: 13px;
         }
 
@@ -224,7 +225,7 @@
 
         <header>
             <h1>♡ My Period</h1>
-            <p>要好好紀錄</p>
+            <p>記錄每個月的自己</p>
         </header>
 
         <main>
@@ -313,7 +314,7 @@
         const selectedInfo = document.getElementById("selectedInfo");
         const message = document.getElementById("message");
 
-        // 日期補零
+        // 日期格式
         function formatDate(year, month, day) {
             return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         }
@@ -321,11 +322,9 @@
         // 顯示月曆
         function renderCalendar() {
 
-            // 更新月份標題
             monthTitle.textContent =
                 `${currentYear} 年 ${currentMonth + 1} 月`;
 
-            // 清空舊月曆，保留星期標題
             calendar.innerHTML = `
                 <div class="weekday">日</div>
                 <div class="weekday">一</div>
@@ -336,21 +335,21 @@
                 <div class="weekday">六</div>
             `;
 
-            // 取得當月第一天是星期幾
+            // 當月第一天星期幾
             const firstDay = new Date(
                 currentYear,
                 currentMonth,
                 1
             ).getDay();
 
-            // 取得當月總天數
+            // 當月有幾天
             const daysInMonth = new Date(
                 currentYear,
                 currentMonth + 1,
                 0
             ).getDate();
 
-            // 空白日期
+            // 空白格
             for (let i = 0; i < firstDay; i++) {
 
                 const empty = document.createElement("div");
@@ -359,7 +358,7 @@
 
             }
 
-            // 產生日期
+            // 建立日期
             for (let day = 1; day <= daysInMonth; day++) {
 
                 const dateKey = formatDate(
@@ -373,12 +372,12 @@
                 dayButton.className = "day";
                 dayButton.textContent = day;
 
-                // 判斷是否為月經紀錄日期
+                // 月經紀錄日期
                 if (periodDates.includes(dateKey)) {
                     dayButton.classList.add("period");
                 }
 
-                // 判斷是否為今天
+                // 今天
                 if (
                     currentYear === today.getFullYear() &&
                     currentMonth === today.getMonth() &&
@@ -387,7 +386,7 @@
                     dayButton.classList.add("today");
                 }
 
-                // 判斷是否為選擇的日期
+                // 選擇日期
                 if (selectedDate === dateKey) {
                     dayButton.classList.add("selected");
                 }
@@ -412,7 +411,7 @@
 
         }
 
-        // 切換上一個月
+        // 上一個月
         document.getElementById("prevMonth")
             .addEventListener("click", function() {
 
@@ -432,7 +431,7 @@
 
             });
 
-        // 切換下一個月
+        // 下一個月
         document.getElementById("nextMonth")
             .addEventListener("click", function() {
 
@@ -452,11 +451,10 @@
 
             });
 
-        // 點擊紀錄按鈕
+        // 紀錄月經日期
         document.getElementById("recordBtn")
             .addEventListener("click", function() {
 
-                // 檢查是否選擇日期
                 if (!selectedDate) {
 
                     message.textContent = "請先選擇一個日期！";
@@ -465,7 +463,7 @@
 
                 }
 
-                // 如果已經紀錄，就取消紀錄
+                // 如果已經紀錄，就取消
                 if (periodDates.includes(selectedDate)) {
 
                     periodDates = periodDates.filter(
@@ -476,28 +474,27 @@
 
                 } else {
 
-                    // 新增月經紀錄
                     periodDates.push(selectedDate);
 
-                    message.textContent = "月經日期紀錄成功!";
+                    message.textContent = "月經日期紀錄成功！";
 
                 }
 
-                // 儲存到瀏覽器
+                // 儲存紀錄
                 localStorage.setItem(
                     "periodDates",
                     JSON.stringify(periodDates)
                 );
 
-                // 更新月曆
                 renderCalendar();
 
             });
 
-        // 網頁開啟時顯示月曆
+        // 初始化月曆
         renderCalendar();
 
     </script>
 
 </body>
+
 </html>
