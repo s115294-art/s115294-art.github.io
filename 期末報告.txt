@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月經週期紀錄</title>
+
+    <style>
+        /* 基本設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Sans TC", sans-serif;
+            background-color: #FFF4F5;
+            color: #684B55;
+        }
+
+        /* 網站主要區域 */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* 標題 */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #D97896;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #A77A89;
+            font-size: 14px;
+        }
+
+        /* 月曆卡片 */
+        .calendar-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(180, 110, 130, 0.1);
+        }
+
+        .calendar-card h2 {
+            text-align: center;
+            color: #A94F6B;
+            margin-bottom: 25px;
+        }
+
+        /* 月份切換 */
+        .month {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .month h3 {
+            font-size: 18px;
+            color: #805363;
+        }
+
+        .arrow {
+            border: none;
+            background-color: #FFF0F3;
+            color: #D97896;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* 月曆格線 */
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .weekday {
+            color: #D97896;
+            font-weight: bold;
+            padding: 10px 0;
+        }
+
+        .day {
+            padding: 12px 0;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .day:hover {
+            background-color: #FFE1E8;
+        }
+
+        /* 月經紀錄日期 */
+        .period {
+            background-color: #F6C5D2;
+            color: #87465B;
+            font-weight: bold;
+        }
+
+        /* 圖例 */
+        .legend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+            color: #A77A89;
+            font-size: 13px;
+        }
+
+        .pink-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #F6C5D2;
+        }
+
+        /* 紀錄按鈕 */
+        .record-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 15px;
+            background-color: #D97896;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .record-btn:hover {
+            background-color: #C46180;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #C18A9C;
+            font-size: 13px;
+        }
+
+        /* 手機版 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 12px;
+            }
+
+            .calendar-card {
+                padding: 18px;
+            }
+
+            .calendar {
+                gap: 5px;
+            }
+
+            .day {
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>♡ My Period</h1>
+            <p>記錄每個月的自己</p>
+        </header>
+
+        <main>
+            <section class="calendar-card">
+
+                <h2>月經週期紀錄</h2>
+
+                <div class="month">
+                    <button class="arrow">〈</button>
+                    <h3>2026 年 12 月</h3>
+                    <button class="arrow">〉</button>
+                </div>
+
+                <div class="calendar">
+
+                    <div class="weekday">日</div>
+                    <div class="weekday">一</div>
+                    <div class="weekday">二</div>
+                    <div class="weekday">三</div>
+                    <div class="weekday">四</div>
+                    <div class="weekday">五</div>
+                    <div class="weekday">六</div>
+
+                    <div class="empty"></div>
+
+                    <div class="day">1</div>
+                    <div class="day">2</div>
+                    <div class="day">3</div>
+                    <div class="day">4</div>
+                    <div class="day">5</div>
+                    <div class="day">6</div>
+                    <div class="day">7</div>
+
+                    <div class="day period">8</div>
+                    <div class="day period">9</div>
+                    <div class="day period">10</div>
+                    <div class="day period">11</div>
+                    <div class="day period">12</div>
+                    <div class="day">13</div>
+                    <div class="day">14</div>
+
+                    <div class="day">15</div>
+                    <div class="day">16</div>
+                    <div class="day">17</div>
+                    <div class="day">18</div>
+                    <div class="day">19</div>
+                    <div class="day">20</div>
+                    <div class="day">21</div>
+
+                    <div class="day">22</div>
+                    <div class="day">23</div>
+                    <div class="day">24</div>
+                    <div class="day">25</div>
+                    <div class="day">26</div>
+                    <div class="day">27</div>
+                    <div class="day">28</div>
+
+                    <div class="day">29</div>
+                    <div class="day">30</div>
+                    <div class="day">31</div>
+
+                </div>
+
+                <div class="legend">
+                    <span class="pink-dot"></span>
+                    <span>月經紀錄日期（示意）</span>
+                </div>
+
+                <button class="record-btn">
+                    ＋ 記錄今天的月經
+                </button>
+
+            </section>
+        </main>
+
+        <footer>
+            <p>♡ Take care of yourself ♡</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
